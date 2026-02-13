@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Maitri ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="bg-hearts">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <!-- Music Player Toggle -->
+    <div class="music-control">
+        <span class="music-label">Playing: Her by Shubh 🎵</span>
+        <div class="music-toggle" onclick="toggleMusic()">
+            <i class="fas fa-music"></i>
+        </div>
+    </div>
+    <audio id="bg-music" loop>
+        <source src="her.mp3" type="audio/mpeg">
+        <!-- User should download "Her" by Shubh and save as her.mp3 -->
+    </audio>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="fade-in title-main">To My Future Wife <br> <span class="heart-beat">Maitri</span></h1>
+            <p class="subtitle fade-in-delay">You aren't just my girlfriend, you're my forever destination. ❤️</p>
+            <button class="surprise-btn" onclick="triggerSurprise()">Open Your Gift 🎁</button>
+            <div class="scroll-indicator">
+                <span>🌹</span> Scroll for Our Memories
+            </div>
+        </div>
+    </header>
+
+    <!-- Her Gallery Section -->
+    <section class="her-gallery" data-aos="fade-up">
+        <h2 class="section-title">The Most Beautiful View 💖</h2>
+        <div class="gallery-container">
+            <div class="gallery-scroll">
+                <div class="gallery-item">
+                    <img src="images/maitri1.png" alt="Maitri Beauty 1"
+                        onerror="this.src='https://via.placeholder.com/400x500?text=Beauty+1'">
+                    <div class="item-overlay">
+                        <p class="item-caption">"Tumhari smile... uff! 😍"</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/maitri2.png" alt="Maitri Beauty 2"
+                        onerror="this.src='https://via.placeholder.com/400x500?text=Beauty+2'">
+                    <div class="item-overlay">
+                        <p class="item-caption">"Traditional Beauty ❤️"</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/maitri3.png" alt="Maitri Beauty 3"
+                        onerror="this.src='https://via.placeholder.com/400x500?text=Beauty+3'">
+                    <div class="item-overlay">
+                        <p class="item-caption">"Stunning Sunset 🌅"</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/maitri4.png" alt="Maitri Beauty 4"
+                        onerror="this.src='https://via.placeholder.com/400x500?text=Beauty+4'">
+                    <div class="item-overlay">
+                        <p class="item-caption">"My Forever ✨"</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/maitri5.png" alt="Maitri Beauty 5"
+                        onerror="this.src='https://via.placeholder.com/400x500?text=Beauty+5'">
+                    <div class="item-overlay">
+                        <p class="item-caption">"The Perfect View 🌹"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="love-letter container">
+        <div class="paper-texture"></div>
+        <h2 class="section-title">My Safe Place</h2>
+        <div class="letter-content card glass-effect">
+            <span class="quote-icon"><i class="fas fa-quote-left"></i></span>
+            <p>
+                <strong>Dearest Maitri Beta,</strong>
+            </p>
+            <p>
+                Log kehte hain pyaar perfect hona chahiye, par humari kahani ki wo patience, wo trust aur wo "Oppe"
+                exams wali partnership... mere liye wahi perfection hai.
+            </p>
+            <p>
+                From helping each other in Python assignments to discussing life at 11 PM, we’ve grown so much. Tumhari
+                wo "It's okay" wali aawaz mere saare stress ko gayab kar deti hai. Pata hai, Mahadev ne kuch toh special
+                socha hoga jo hum mile.
+            </p>
+            <p>
+                Chahe tum "Gukesh" ki fan ho ya meri height (5.2 vs 5.10) ka mazak udaao, you are my calm in the chaos.
+                Tumhari simplicity, tumhara Oppe clear karne ka dedication, aur wo "Momos" wala pyaar... sab kuch
+                special hai.
+            </p>
+            <p>
+                I promise to always be there—from debugging code to debugging life. Thank you for being my study
+                partner, my emotional support, and my favorite "Chalak Bro".
+            </p>
+            <span class="quote-icon-right"><i class="fas fa-quote-right"></i></span>
+        </div>
+    </section>
+
+    <!-- Chai Special Feature -->
+    <section class="chai-feature container">
+        <div class="chai-card glass-effect gold-border" data-aos="fade-up">
+            <div class="chai-icon">
+                <i class="fas fa-mug-hot"></i>
+                <div class="steam"></div>
+            </div>
+            <div class="chai-text">
+                <h3>Our Special Chai & Momos</h3>
+                <p>"Adrak wali chai, spicy Momos, aur tumhari dher saari baatein. Best combo ever."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotional Moments -->
+    <section class="moments container">
+        <h2 class="section-title">Us ❤️</h2>
+        <div class="moments-grid">
+            <div class="moment-card glass-effect" data-aos="fade-up">
+                <div class="icon-box"><i class="fas fa-laptop-code"></i></div>
+                <h3>Exam Partners</h3>
+                <p>Wo "Oppe" ki tension, ek dusre ki help karna, aur wo "Cheating" wale plans (shh!). We make the best
+                    team.</p>
+            </div>
+            <div class="moment-card glass-effect" data-aos="fade-up">
+                <div class="icon-box"><i class="fas fa-om"></i></div>
+                <h3>Mahadev's Blessing</h3>
+                <p>Tumhara aur mera Mahadev par trust. Connected by faith, guided by Him always.</p>
+            </div>
+            <div class="moment-card glass-effect" data-aos="fade-up">
+                <div class="icon-box"><i class="fas fa-chess-knight"></i></div>
+                <h3>Zero Jealousy (Almost)</h3>
+                <p>Tumhara Gukesh crush aur meri Sonam Bajwa... par end mein, "I just want you".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="promise container">
+        <h2 class="section-title">My Promise</h2>
+        <div class="promise-list">
+            <div class="promise-item glass-effect">
+                <span class="icon">✨</span>
+                <p>To stand by you in every phase of life.</p>
+            </div>
+            <div class="promise-item glass-effect">
+                <span class="icon">🚀</span>
+                <p>To support your dreams, your growth, and your happiness.</p>
+            </div>
+            <div class="promise-item glass-effect">
+                <span class="icon">🌹</span>
+                <p>To choose you, again and again, every single day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice of My Heart Section -->
+    <section class="voice-note container">
+        <div class="voice-card glass-effect" data-aos="zoom-in">
+            <div class="wave-visual">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+            <h3>Voice of My Heart</h3>
+            <p class="transcript">
+                "Maitri, ye sirf ek website nahi, ye meri feelings hain... Meri girlfriend aur meri <strong>honi wali
+                    wife</strong> ke liye. <br><br>
+                <strong>1st July</strong> se leke aaj <strong>14th Feb</strong> tak... in 7.5 mahino mein tum meri puri
+                life ban gayi ho. Aisa lagta hai ki main tumhare bina apne aap ko aage dekh hi nahi sakta. You are my
+                everything."
+            </p>
+        </div>
+    </section>
+
+    <!-- Dreams Section -->
+    <section class="journey container">
+        <h2 class="section-title">Sapne Mein Mulaqat 🌙✨</h2>
+        <div class="dream-card glass-effect" data-aos="zoom-in-up">
+            <div class="dream-content">
+                <p>"Good night meri jaan my cutie pie my darling jaaneman 😚😘.</p>
+                <p>You are also my last and first thought of my life 💞😘🫂〽️. First and last hi kyu mere har ek hise
+                    main tum hi meri aan meri darling my girl 😘😘❣️.</p>
+                <p>Hmm sapne mein Hi milna hoga yaar pta nhi jiss se hm payar karte hai unconditional vo ham se duur hi
+                    rhta hai🥹🥹🥹✨ 😘. Hmm sapne main hi milunga kiss karuga hug karuga baat karuga tum beith jaogi tho
+                    Dhobi pachad Dunga or maine upper aa jauga fir forehead kiss kar ke lips par karuga tu kya hi kar
+                    legi 🥹🤣🥰🥹🥹🥹💞🫂 tu allow kar degi na kiss ke liye meri jaan 🥰💯🫴😘🥹.</p>
+                <p>Hmm abhi meri heart beat itni tej hai na ki maine kya bolu yaar life line hai tum meri 😚.hmm tum
+                    bhalye bina hi aa juga meri jaan 🥹😊. You are my favourite girlfriend 😘.</p>
+                <p><strong>Seriously I'm proposing you today in the sapna dreams...</strong></p>
+                <p>I love you love you love you ❤️.</p>
+                <p>Acha chalo maine so jata hu meri jaan nhi tho spane main late ho jauga 🥹❣️❣️❣️vha nhi aaya tho late
+                    huaa tho maine lip kiss kaise karuga hug kaise kauga 😘🥹🥹. I'm crying for you meri jaan🥲🥲."</p>
+            </div>
+            <div class="dream-icon">😴☁️❤️</div>
+        </div>
+    </section>
+
+    <!-- Code Love Section -->
+    <section class="code-love container">
+        <h2 class="section-title">Love Compiled 💻❤️</h2>
+
+        <div class="code-grid">
+            <!-- Maitri's C++ Code -->
+            <div class="code-card glass-effect" data-aos="fade-up">
+                <div class="code-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="filename">maitri_feelings.cpp</span>
+                </div>
+                <pre><code class="language-cpp">
+#include&lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout << "You are really a good person man..." << endl;
+    cout << "Jabse aap meri life me aaye ho, mujhe andhere se dar nahi lagta." << endl;
+    cout << "You are my light... cz I'm your moon and you're my sunlight. ☀️🌙" << endl;
+    
+    // "Mera Ganesh kisi Gukesh se kam hai kya? 😂😂🥰"
+    
+    return 😘; 
+}
+                </code></pre>
+            </div>
+
+            <!-- Ganesh's Java/JS Code -->
+            <div class="code-card glass-effect" data-aos="fade-up" data-aos-delay="200">
+                <div class="code-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="filename">GoodNightLove.java</span>
+                </div>
+                <pre><code class="language-java">
+class GoodNightLove {
+  public static void main(String[] args) {
+    System.out.println(
+      "Kabhi kabhi lagta hai main itna lucky kaise ho gaya..." +
+      "ki tum meri life me aayi 💫.\n" +
+      
+      "Tum meri moonlight ho 🌙... " + 
+      "Gukesh zaroor sochta hoga ki uski Maitri chhin gayi 🤣" +
+      "par tum meri ho ❤️.\n" +
+
+      "Tum meri kahani ho, meri dua ho, meri duniya ho 🫂❣️"
+    );
+  }
+}
+                </code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timeline Section -->
+    <section class="journey container">
+        <h2 class="section-title">Midnight Confessions (12:00 AM)</h2>
+        <div class="timeline">
+
+            <!-- July 1st (The Beginning) -->
+            <div class="timeline-item left" data-aos="fade-right">
+                <div class="content glass-effect chat-bubble">
+                    <div class="chat-header">
+                        <span class="sender">Ganesh</span>
+                        <span class="time">1 July, The Beginning</span>
+                    </div>
+                    <p>"The day it all started. Anjaan the hum, par Mahadev ne shayad pehle hi likh diya tha ki ye
+                        kahani bohot dur tak jayegi. ❤️"</p>
+                </div>
+            </div>
+
+            <!-- September 8th (Birthday Wish) -->
+            <div class="timeline-item right" data-aos="fade-left">
+                <div class="content glass-effect chat-bubble">
+                    <div class="chat-header">
+                        <span class="sender">Maitri Beta ❣️💫</span>
+                        <span class="time">8 Sept, 12:00 AM</span>
+                    </div>
+                    <p>"Talab lagi hai tujhe paane ki... HAPPIEST BIRTHDAY MY GUNUU 🥳. You are my 11.11 wish man 🤞. I
+                        wished ki aapka ye saal sabse jada khubsurat ho. ❤️"</p>
+                </div>
+            </div>
+
+            <!-- September 30th (The Proposal) -->
+            <div class="timeline-item left" data-aos="fade-right">
+                <div class="content glass-effect chat-bubble">
+                    <div class="chat-header">
+                        <span class="sender">Ganesh</span>
+                        <span class="time">30 Sept, 2:12 AM</span>
+                    </div>
+                    <p>"Mujhe tere se hi shaadi karni hai... iss janam mein hi nahi, har janam mein. ❤️
+                        Kya tum mujhe har din subah utha diya karogi, <strong>Wife Ji</strong>?
+                        I kiss u, hug u, love u, miss u everything... 😘"</p>
+                </div>
+            </div>
+
+            <!-- October 1st -->
+            <div class="timeline-item right" data-aos="fade-left">
+                <div class="content glass-effect chat-bubble">
+                    <div class="chat-header">
+                        <span class="sender">Ganesh</span>
+                        <span class="time">1 Oct, 12:00 AM</span>
+                    </div>
+                    <p>"Happy new month Maitri! ✨ Pata nahi kyu, par ab har mahine ki shuruwat tumhare message se hi
+                        karni hai. Tu bas dost nahi rahi ab, kuch aur hi ban gayi hai mere liye. ❤️"</p>
+                </div>
+            </div>
+
+            <!-- December 1st -->
+            <div class="timeline-item left" data-aos="fade-right">
+                <div class="content glass-effect chat-bubble">
+                    <div class="chat-header">
+                        <span class="sender">Ganesh</span>
+                        <span class="time">1 Dec, 12:00 AM</span>
+                    </div>
+                    <p>"Ek aur mahina, aur humara bond aur strong ho gaya. Log kehte hain saal khatam ho raha hai, par
+                        mere liye to sab shuru ho raha hai. Tu aadat nahi, zaroorat ban gayi hai yaar. 🌹"</p>
+                </div>
+            </div>
+
+            <!-- January 1st 2026 -->
+            <div class="timeline-item right" data-aos="fade-left">
+                <div class="content glass-effect chat-bubble">
+                    <div class="chat-header">
+                        <span class="sender">Ganesh</span>
+                        <span class="time">1 Jan 2026, 12:00 AM</span>
+                    </div>
+                    <p>"Happy New Year Maitri ❤️. Pichla saal tumhare naam tha, aane wala har saal bhi tumhara hi hoga.
+                        Bas promise kar, jaise 2025 mein saath thi, waisa hi hamesha rahegi. I choose you, today and
+                        forever. ✨"</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+    <footer class="closing">
+        <div class="closing-content">
+            <p class="final-message">Will you be my Valentine forever? 💍</p>
+            <p class="sub-message">To my Future Wife, from your forever Gunu. ❤️</p>
+            <p class="timestamp">Purely for you, Maitri Beta. 🌹</p>
+            <div class="signature">
+                Always & Forever Yours, <br> <strong>Ganesh Agarwal</strong>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
