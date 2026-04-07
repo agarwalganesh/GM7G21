@@ -29,6 +29,145 @@ body {
     line-height: 1.8;
     overflow-x: hidden;
     position: relative;
+    cursor: none; /* Custom cursor takes over */
+}
+
+/* Custom Cursor */
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+}
+.cursor-outline {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+}
+
+/* Scroll Progress */
+.scroll-progress-container {
+    position: fixed;
+    top: 0;
+    z-index: 10000;
+    width: 100%;
+    height: 6px;
+    background: transparent;
+}
+.scroll-progress-bar {
+    height: 6px;
+    background: var(--primary-color);
+    width: 0%;
+    border-radius: 0 3px 3px 0;
+}
+
+/* Password Gate Screen */
+.gate-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: radial-gradient(circle at top right, #fff0f5, #fff, #ffe6eb);
+    z-index: 20000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    cursor: default;
+}
+.gate-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+.gate-content {
+    padding: 3rem;
+    text-align: center;
+    max-width: 400px;
+    border: 2px solid var(--primary-color);
+}
+.lock-icon {
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+.gate-content input {
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    border: 2px solid rgba(255, 77, 109, 0.4);
+    border-radius: 20px;
+    font-family: var(--font-ui);
+    outline: none;
+    text-align: center;
+    font-size: 1.1rem;
+    transition: border-color 0.3s;
+}
+.gate-content input:focus {
+    border-color: var(--secondary-color);
+}
+
+/* Floating Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+    z-index: 5000;
+    transition: all 0.4s ease;
+    background: transparent;
+}
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+    padding: 15px 50px;
+}
+.nav-brand {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide links on mobile for simplicity */
+    }
+    .navbar {
+        justify-content: center;
+        padding: 15px 20px;
+    }
 }
 
 /* Floating Hearts Background */
@@ -596,23 +735,7 @@ code {
 }
 
 /* Music Toggle */
-.music-toggle {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 50px;
-    height: 50px;
-    background: var(--secondary-color);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    transition: transform 0.3s;
-}
+/* Music Toggle (Duplicate removed to prevent fixed position conflict within flex container) */
 
 .music-toggle:hover {
     transform: scale(1.1);
@@ -777,6 +900,78 @@ code {
     }
 }
 
+/* Live Meet Section */
+.live-meet {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.meet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.meet-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease;
+}
+
+.meet-card img {
+    border-radius: 15px;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.meet-card:hover {
+    transform: translateY(-10px);
+}
+
+.meet-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Makes landscape photos look much better by giving them double width */
+@media (min-width: 768px) {
+    .landscape-card {
+        grid-column: span 2;
+    }
+}
+
+.meet-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 5px 20px;
+    border-radius: 25px;
+    font-weight: 700;
+    color: var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    font-family: var(--font-ui);
+    letter-spacing: 0.5px;
+}
+
+.meet-text {
+    margin-top: 1rem;
+    padding: 2.5rem;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    border: 2px solid rgba(255, 77, 109, 0.3);
+    border-radius: 25px;
+    background: rgba(255, 240, 245, 0.6);
+}
+
 /* Music Control */
 .music-control {
     position: fixed;
@@ -827,4 +1022,50 @@ code {
 
 .music-toggle i {
     font-size: 1.2rem;
+}
+
+/* Contact / Message Section */
+.styled-input {
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 77, 109, 0.2);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    resize: vertical;
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: none;
+}
+.styled-input:focus {
+    border-color: var(--primary-color);
+    background: #fff;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.1);
+}
+
+/* Back to Top */
+.back-to-top {
+    position: fixed;
+    bottom: -60px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.back-to-top.show {
+    bottom: 100px; /* Sits above the music button */
+}
+.back-to-top:hover {
+    transform: translateY(-5px);
+    background: var(--secondary-color);
 }

@@ -23,8 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, { threshold: 0.1 });
 
+    AOS.init({ duration: 1000, once: true });
+
     // Added .timeline-item to observed elements
-    const animatedElements = document.querySelectorAll('.letter-content, .moment-card, .promise-item, .chai-card, .title-main, .subtitle, .timeline-item');
+    const animatedElements = document.querySelectorAll('.letter-content, .promise-item, .title-main, .subtitle');
 
     animatedElements.forEach(el => {
         el.style.opacity = '0';
@@ -103,4 +105,122 @@ document.addEventListener('DOMContentLoaded', () => {
         const music = document.getElementById('bg-music');
         if (music.paused) toggleMusic();
     };
+
+    // Lightbox for images
+    const images = document.querySelectorAll('.meet-card img, .gallery-item img');
+    images.forEach(img => {
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', () => {
+            const lightbox = document.createElement('div');
+            lightbox.id = 'lightbox';
+            lightbox.style.position = 'fixed';
+            lightbox.style.top = '0';
+            lightbox.style.left = '0';
+            lightbox.style.width = '100vw';
+            lightbox.style.height = '100vh';
+            lightbox.style.backgroundColor = 'rgba(0,0,0,0.9)';
+            lightbox.style.zIndex = '30000';
+            lightbox.style.display = 'flex';
+            lightbox.style.justifyContent = 'center';
+            lightbox.style.alignItems = 'center';
+            lightbox.style.cursor = 'zoom-out';
+            
+            const lbImg = document.createElement('img');
+            lbImg.src = img.src;
+            lbImg.style.maxWidth = '90%';
+            lbImg.style.maxHeight = '90%';
+            lbImg.style.borderRadius = '10px';
+            lbImg.style.boxShadow = '0 0 30px rgba(255,255,255,0.2)';
+            
+            lightbox.appendChild(lbImg);
+            document.body.appendChild(lightbox);
+            
+            lightbox.addEventListener('click', () => {
+                lightbox.remove();
+            });
+        });
+    });
+
 });
+
+// === Global Functions ===
+
+// Login Gate Logic
+document.body.style.overflow = 'hidden'; // Freeze scrolling initially
+function checkPassword() {
+    const input = document.getElementById('gate-pass').value.toLowerCase();
+    const error = document.getElementById('gate-error');
+    if(input.includes('maitri') || input === '11.11' || input.includes('gunu') || input === '1402') {
+        document.getElementById('gate-screen').classList.add('hidden');
+        document.body.style.overflow = 'auto'; // allow scrolling
+    } else {
+        error.style.display = 'block';
+    }
+}
+
+// Custom Cursor Logic
+const cursorDot = document.querySelector('.cursor-dot');
+const cursorOutline = document.querySelector('.cursor-outline');
+
+window.addEventListener('mousemove', function(e) {
+    const posX = e.clientX;
+    const posY = e.clientY;
+    
+    if(cursorDot) {
+        cursorDot.style.left = `${posX}px`;
+        cursorDot.style.top = `${posY}px`;
+    }
+    
+    if(cursorOutline) {
+        cursorOutline.animate({
+            left: `${posX}px`,
+            top: `${posY}px`
+        }, { duration: 500, fill: "forwards" });
+    }
+});
+
+// Scroll Event Logic (Navbar, Progress Bar, Back to Top)
+window.addEventListener('scroll', function() {
+    let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    
+    const myBar = document.getElementById("myBar");
+    if(myBar) myBar.style.width = scrolled + "%";
+
+    const navbar = document.getElementById('navbar');
+    if(navbar) {
+        if(winScroll > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+
+    const backBtn = document.getElementById('backTopBtn');
+    if(backBtn) {
+        if (winScroll > 300) {
+            backBtn.classList.add('show');
+        } else {
+            backBtn.classList.remove('show');
+        }
+    }
+});
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Send Message Simulation
+function sendMessage() {
+    const btn = document.querySelector('.send-btn');
+    const msg = document.getElementById('msg-success');
+    btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Sending...";
+    setTimeout(() => {
+        btn.innerHTML = "Send to Ganesh ❤️";
+        document.getElementById('msg-subject').value = '';
+        document.getElementById('msg-body').value = '';
+        msg.style.display = 'block';
+        setTimeout(() => msg.style.display = 'none', 3000);
+    }, 1500);
+}

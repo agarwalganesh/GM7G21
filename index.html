@@ -10,9 +10,43 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 
 <body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="myBar"></div>
+    </div>
+
+    <!-- Password / Security Gate -->
+    <div id="gate-screen" class="gate-screen">
+        <div class="gate-content glass-effect">
+            <i class="fas fa-lock lock-icon"></i>
+            <h2 style="color: var(--secondary-color); font-family: var(--font-heading); font-size: 2rem;">Restricted Area</h2>
+            <p>Only for Maitri Beta. Enter Password:</p>
+            <input type="password" id="gate-pass" placeholder="Hint: Tumhara naam">
+            <button onclick="checkPassword()" class="surprise-btn" style="margin-top: 10px;">Unlock ❤️</button>
+            <p id="gate-error" style="color: #ff4d6d; margin-top: 10px; display: none;">Access Denied, cutie!</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">(Pssst... just type 'maitri')</p>
+        </div>
+    </div>
+
+    <!-- Floating Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">G ❤️ M</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#meet">First Meet</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#message">Message</a></li>
+        </ul>
+    </nav>
 
     <!-- Floating Hearts Background -->
     <div class="bg-hearts">
@@ -36,7 +70,7 @@
     </audio>
 
     <!-- Hero Section -->
-    <header class="hero">
+    <header class="hero" id="home">
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <h1 class="fade-in title-main">To My Future Wife <br> <span class="heart-beat">Maitri</span></h1>
@@ -49,7 +83,7 @@
     </header>
 
     <!-- Her Gallery Section -->
-    <section class="her-gallery" data-aos="fade-up">
+    <section class="her-gallery" data-aos="fade-up" id="gallery">
         <h2 class="section-title">The Most Beautiful View 💖</h2>
         <div class="gallery-container">
             <div class="gallery-scroll">
@@ -92,8 +126,79 @@
         </div>
     </section>
 
+    <!-- 29th March Section -->
+    <section class="live-meet container" id="meet">
+        <h2 class="section-title" data-aos="fade-up">29th March: Digital Dream to Reality ✨</h2>
+        <div class="meet-grid">
+            <div class="meet-card glass-effect" data-aos="fade-right">
+                <img src="images/meet1.jpg" alt="29th March 1"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+29+-+1'">
+            </div>
+            <div class="meet-card glass-effect" data-aos="zoom-in" data-aos-delay="100">
+                <img src="images/meet2.jpg" alt="29th March 2"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+29+-+2'">
+                <div class="meet-caption">
+                    <p>- my day ❤️</p>
+                </div>
+            </div>
+            <div class="meet-card glass-effect" data-aos="fade-left" data-aos-delay="200">
+                <img src="images/meet3.jpg" alt="29th March 3"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+29+-+3'">
+            </div>
+        </div>
+        <div class="meet-text glass-effect" data-aos="fade-up" data-aos-delay="300">
+            <p>
+                "Finally meeting the person who has been my favorite notification, my late-night thought, and my everything. ❤️<br>
+                <strong>29 March 2026</strong> — the day my beautiful reality began."
+            </p>
+        </div>
+    </section>
+
+    <!-- 30th March Section -->
+    <section class="live-meet container">
+        <h2 class="section-title" data-aos="fade-up">30th March: The Perfect Day 💖</h2>
+        <div class="meet-grid">
+            <div class="meet-card glass-effect" data-aos="fade-right" data-aos-delay="100">
+                <img src="images/meet4.jpg" alt="30th March 1"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+1'">
+            </div>
+            <div class="meet-card glass-effect landscape-card" data-aos="zoom-in" data-aos-delay="250">
+                <img src="images/meet5.jpg" alt="30th March 2" id="meet5-img"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+2'">
+            </div>
+            <div class="meet-card glass-effect" data-aos="zoom-in" data-aos-delay="400">
+                <img src="images/meet6.jpg" alt="30th March 3"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+3'">
+            </div>
+            <div class="meet-card glass-effect" data-aos="fade-left" data-aos-delay="550">
+                <img src="images/meet7.jpg" alt="30th March 4"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+4'">
+            </div>
+            <div class="meet-card glass-effect" data-aos="fade-up" data-aos-delay="700">
+                <img src="images/meet8.jpg" alt="30th March 5"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+5'">
+            </div>
+            <div class="meet-card glass-effect landscape-card" data-aos="fade-up" data-aos-delay="850">
+                <img src="images/meet9.jpg" alt="30th March 6"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+6'">
+            </div>
+            <div class="meet-card glass-effect" data-aos="zoom-in" data-aos-delay="1000">
+                <img src="images/meet10.jpg" alt="30th March 7"
+                    onerror="this.src='https://via.placeholder.com/400x500?text=March+30+-+7'">
+            </div>
+        </div>
+        <div class="meet-text glass-effect" data-aos="fade-up" data-aos-delay="1150">
+            <p style="text-align: justify; padding: 10px;">
+                "Monday ka din tha... us din iska project tha aur main gussa tha. Main soch raha tha ki <em>'Main sirf tere liye aaya hoon, 3 baje tak tere bina kaise rahunga?'</em><br><br>
+                Lekin jab wo 3 baje aayi, toh wo pure 3 ghante mere saath rahi... aur mera saara gussa pighal gaya. 🥰<br><br>
+                Usi shaam usne mujhe apne ghar ek function mein khane pe bulaya. Wahan usne mujhe apni <strong>mummy, papa aur behen</strong> se milaya, aur humne saath mein khana khaya.<br><br>
+                <strong>30 March 2026</strong> — Wo din, wo 3 ghante, aur wo mulaqat hamesha ke liye mere dil mein bas gayi. ❤️"
+            </p>
+        </div>
+    </section>
+
     <!-- Love Letter Section -->
-    <section class="love-letter container">
+    <section class="love-letter container" id="story">
         <div class="paper-texture"></div>
         <h2 class="section-title">My Safe Place</h2>
         <div class="letter-content card glass-effect">
@@ -358,6 +463,18 @@ class GoodNightLove {
         </div>
     </section>
 
+    <!-- Write Me Back Section -->
+    <section class="contact-section container" id="message">
+        <h2 class="section-title" data-aos="fade-up">Message Me Back 💌</h2>
+        <div class="contact-card glass-effect" data-aos="zoom-in" style="padding: 3rem; text-align: center;">
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Aapke dil ki baat, mere dil tak...</p>
+            <input type="text" id="msg-subject" placeholder="Your mood right now? 😊" class="styled-input">
+            <textarea id="msg-body" rows="4" placeholder="Typing something cute..." class="styled-input"></textarea>
+            <button onclick="sendMessage()" class="surprise-btn send-btn" style="width: 100%;">Send to Ganesh ❤️</button>
+            <p id="msg-success" style="display:none; color: var(--secondary-color); font-weight: bold; margin-top: 15px;">Message securely delivered to Ganesh's heart! 💌</p>
+        </div>
+    </section>
+
     <!-- Closing Section -->
     <footer class="closing">
         <div class="closing-content">
@@ -370,6 +487,12 @@ class GoodNightLove {
         </div>
     </footer>
 
+    <!-- Back to top button -->
+    <div class="back-to-top" id="backTopBtn" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
 
