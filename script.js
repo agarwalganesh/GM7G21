@@ -69,10 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(createHeart, 800);
 
     // Surprise Trigger
-    window.triggerSurprise = function () {
-        const btn = document.querySelector('.surprise-btn');
-        btn.innerHTML = "I Love You! ❤️";
-        btn.style.background = "#c9184a";
+    window.triggerSurprise = function (el) {
+        const btn = el || document.querySelector('.hero .surprise-btn');
+        if (btn) {
+            btn.innerHTML = "I Love You! ❤️";
+            btn.style.background = "#c9184a";
+        }
 
         // Burst 50 hearts
         for (let i = 0; i < 50; i++) {
@@ -141,43 +143,119 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Mobile Hamburger Menu
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+        const closeMenu = () => {
+            navLinks.classList.remove('open');
+            navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
+        };
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            navToggle.classList.toggle('active', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        // Close after tapping a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+        // Close when tapping outside the menu
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('open') &&
+                !navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                closeMenu();
+            }
+        });
+    }
+
+    // Live "Time Together" Counter (since 1 July 2025)
+    const startDate = new Date('2025-07-01T00:00:00');
+    const daysEl = document.getElementById('cnt-days');
+    if (daysEl) {
+        const pad = (n) => String(n).padStart(2, '0');
+        const updateCounter = () => {
+            let diff = Math.floor((Date.now() - startDate.getTime()) / 1000);
+            if (diff < 0) diff = 0;
+            daysEl.textContent = Math.floor(diff / 86400);
+            document.getElementById('cnt-hours').textContent = pad(Math.floor((diff % 86400) / 3600));
+            document.getElementById('cnt-mins').textContent = pad(Math.floor((diff % 3600) / 60));
+            document.getElementById('cnt-secs').textContent = pad(diff % 60);
+        };
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    }
+
 });
 
 // === Global Functions ===
 
 // Login Gate Logic
-document.body.style.overflow = 'hidden'; // Freeze scrolling initially
+function initGate() {
+    document.body.style.overflow = 'hidden'; // Freeze scrolling initially
+    // Hide all main content
+    const mainContent = document.querySelectorAll('header, section, .her-gallery, .live-meet, .love-letter, .chai-feature, .moments, .timeline, .code-love, .promise, .closing, .voice-note');
+    mainContent.forEach(el => {
+        el.style.visibility = 'hidden';
+        el.style.pointerEvents = 'none';
+    });
+}
+
 function checkPassword() {
     const input = document.getElementById('gate-pass').value.toLowerCase();
     const error = document.getElementById('gate-error');
     if(input.includes('maitri') || input === '11.11' || input.includes('gunu') || input === '1402') {
         document.getElementById('gate-screen').classList.add('hidden');
         document.body.style.overflow = 'auto'; // allow scrolling
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            document.body.style.cursor = 'none'; // Re-enable custom cursor on desktop
+        }
+        
+        // Show all main content
+        const mainContent = document.querySelectorAll('header, section, .her-gallery, .live-meet, .love-letter, .chai-feature, .moments, .timeline, .code-love, .promise, .closing, .voice-note');
+        mainContent.forEach(el => {
+            el.style.visibility = 'visible';
+            el.style.pointerEvents = 'auto';
+        });
     } else {
         error.style.display = 'block';
+        setTimeout(() => {
+            error.style.display = 'none';
+        }, 3000);
     }
 }
 
-// Custom Cursor Logic
+// Initialize gate on page load
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGate);
+} else {
+    initGate();
+}
+
+// Custom Cursor Logic (desktop / precise-pointer only)
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
 
-window.addEventListener('mousemove', function(e) {
-    const posX = e.clientX;
-    const posY = e.clientY;
-    
-    if(cursorDot) {
-        cursorDot.style.left = `${posX}px`;
-        cursorDot.style.top = `${posY}px`;
-    }
-    
-    if(cursorOutline) {
-        cursorOutline.animate({
-            left: `${posX}px`,
-            top: `${posY}px`
-        }, { duration: 500, fill: "forwards" });
-    }
-});
+if (finePointer) {
+    window.addEventListener('mousemove', function(e) {
+        const posX = e.clientX;
+        const posY = e.clientY;
+
+        if(cursorDot) {
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+        }
+
+        if(cursorOutline) {
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        }
+    });
+}
 
 // Scroll Event Logic (Navbar, Progress Bar, Back to Top)
 window.addEventListener('scroll', function() {

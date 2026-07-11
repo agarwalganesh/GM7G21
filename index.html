@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A little corner of the internet, made with love for Maitri. ❤️">
+    <meta name="theme-color" content="#ff4d6d">
     <title>For Maitri ❤️</title>
     <link rel="stylesheet" href="style.css">
     <link
@@ -27,20 +29,24 @@
     <div id="gate-screen" class="gate-screen">
         <div class="gate-content glass-effect">
             <i class="fas fa-lock lock-icon"></i>
-            <h2 style="color: var(--secondary-color); font-family: var(--font-heading); font-size: 2rem;">Restricted Area</h2>
-            <p>Only for Maitri Beta. Enter Password:</p>
-            <input type="password" id="gate-pass" placeholder="Hint: Tumhara naam">
+            <h2 style="color: var(--secondary-color); font-family: var(--font-heading); font-size: clamp(1.5rem, 4vw, 2rem);">Restricted Area</h2>
+            <p style="font-size: clamp(0.9rem, 2vw, 1rem);">Only for Maitri Beta. Enter Password:</p>
+            <input type="password" id="gate-pass" placeholder="Hint: Tumhara naam" style="font-size: clamp(0.9rem, 2vw, 1.1rem);" onkeypress="if(event.key==='Enter') checkPassword()">
             <button onclick="checkPassword()" class="surprise-btn" style="margin-top: 10px;">Unlock ❤️</button>
-            <p id="gate-error" style="color: #ff4d6d; margin-top: 10px; display: none;">Access Denied, cutie!</p>
-            <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">(Pssst... just type 'maitri')</p>
+            <p id="gate-error" style="color: #ff4d6d; margin-top: 10px; display: none; font-size: clamp(0.8rem, 1.5vw, 0.9rem);">Access Denied, cutie!</p>
+            <p style="font-size: clamp(0.7rem, 1.5vw, 0.8rem); margin-top: 10px; color: #666;">(Pssst... just type 'maitri')</p>
         </div>
     </div>
 
     <!-- Floating Navbar -->
     <nav class="navbar" id="navbar">
         <div class="nav-brand">G ❤️ M</div>
-        <ul class="nav-links">
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
             <li><a href="#home">Home</a></li>
+            <li><a href="#counter">Together</a></li>
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#meet">First Meet</a></li>
             <li><a href="#story">Our Story</a></li>
@@ -60,7 +66,7 @@
     <!-- Music Player Toggle -->
     <div class="music-control">
         <span class="music-label">Playing: Her by Shubh 🎵</span>
-        <div class="music-toggle" onclick="toggleMusic()">
+        <div class="music-toggle" onclick="toggleMusic()" role="button" tabindex="0" aria-label="Play or pause music">
             <i class="fas fa-music"></i>
         </div>
     </div>
@@ -75,12 +81,38 @@
         <div class="hero-content">
             <h1 class="fade-in title-main">To My Future Wife <br> <span class="heart-beat">Maitri</span></h1>
             <p class="subtitle fade-in-delay">You aren't just my girlfriend, you're my forever destination. ❤️</p>
-            <button class="surprise-btn" onclick="triggerSurprise()">Open Your Gift 🎁</button>
+            <button class="surprise-btn" onclick="triggerSurprise(this)">Open Your Gift 🎁</button>
             <div class="scroll-indicator">
                 <span>🌹</span> Scroll for Our Memories
             </div>
         </div>
     </header>
+
+    <!-- Time Together Counter -->
+    <section class="together-counter container" id="counter">
+        <div class="counter-card glass-effect" data-aos="zoom-in">
+            <h2 class="section-title">Every Second With You 💞</h2>
+            <div class="counter-grid">
+                <div class="counter-box">
+                    <span class="counter-num" id="cnt-days">0</span>
+                    <label>Days</label>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-num" id="cnt-hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-num" id="cnt-mins">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-num" id="cnt-secs">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+            <p class="counter-caption">...since <strong>1st July 2025</strong>, the day our forever began. ❤️</p>
+        </div>
+    </section>
 
     <!-- Her Gallery Section -->
     <section class="her-gallery" data-aos="fade-up" id="gallery">
@@ -488,7 +520,7 @@ class GoodNightLove {
     </footer>
 
     <!-- Back to top button -->
-    <div class="back-to-top" id="backTopBtn" onclick="scrollToTop()">
+    <div class="back-to-top" id="backTopBtn" onclick="scrollToTop()" role="button" tabindex="0" aria-label="Back to top">
         <i class="fas fa-chevron-up"></i>
     </div>
 
